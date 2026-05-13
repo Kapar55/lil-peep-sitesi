@@ -1,0 +1,332 @@
+/* ============================================
+   gallery.css — Sadece gallery.html'e özel stiller
+   ============================================ */
+
+/* ── SAYFA BAŞLIĞI ───────────────────────── */
+.page-hero {
+  padding: 8rem 0 4rem;
+  border-bottom: 1px solid var(--border);
+  background: #0d0d0d;
+}
+
+.page-hero-sub {
+  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 1rem;
+}
+
+/* ── FİLTRE BUTONLARI ────────────────────── */
+.filter-section {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--border);
+  background: #0d0d0d;
+}
+
+.filter-btns {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;       /* Tam yuvarlak */
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+/* Seçili filtre */
+.filter-btn.active {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+}
+
+/* ── GALERİ GRİDİ ────────────────────────── */
+/*
+   CSS Grid ile masonry (Pinterest) benzeri düzen.
+   grid-auto-rows: 220px → her satır 220px yüksek.
+   Bazı kartlar 2 satır kaplıyor (.tall) veya
+   2 sütun kaplıyor (.wide).
+*/
+.gallery-section {
+  padding: 3rem 0 5rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 220px;
+  gap: 12px;
+}
+
+/* Normal kart */
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+/* Uzun kart — 2 satır yüksekliği */
+.gallery-item.tall {
+  grid-row: span 2;
+}
+
+/* Geniş kart — 2 sütun genişliği */
+.gallery-item.wide {
+  grid-column: span 2;
+}
+
+/* Filtrele gizlenince küçülüp kaybolur */
+.gallery-item.hidden {
+  display: none;
+}
+
+.gallery-item:hover {
+  border-color: var(--pink);
+  transform: scale(1.01);
+}
+
+/* ── FOTOĞRAF ALANI ──────────────────────── */
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  position: relative;
+
+  /*
+    Gerçek fotoğraf eklemek için:
+    background-image: url('assets/images/foto.jpg');
+    background-size: cover;
+    background-position: center;
+  */
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.05);
+}
+
+/* Sol alt köşedeki küçük etiket */
+.img-label {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  background: rgba(0,0,0,0.4);
+  padding: 3px 8px;
+  border-radius: 3px;
+  z-index: 1;
+}
+
+/* ── HOVER OVERLAYİ ──────────────────────── */
+/*
+   Fotoğrafın üstünde, hover'da görünen
+  pembe gradient + şarkı sözü katmanı.
+*/
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(255, 45, 120, 0.85) 0%,
+    rgba(155, 48, 255, 0.4) 50%,
+    transparent 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.overlay-quote {
+  font-family: var(--font-title);
+  font-size: clamp(16px, 2vw, 22px);
+  color: #fff;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
+  font-style: italic;
+}
+
+.overlay-song {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ── LİGHTBOX ────────────────────────────── */
+/*
+   Tam ekran modal.
+   Varsayılan: görünmez (opacity:0, pointer-events:none)
+   .open eklenince görünür hale gelir.
+*/
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Kapat butonu */
+.lightbox-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-close:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+/* Önceki / sonraki butonları */
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.lightbox-prev { left: 1.5rem; }
+.lightbox-next { right: 1.5rem; }
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+/* İçerik alanı */
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 700px;
+  width: 90%;
+  padding: 0 5rem;
+}
+
+/* Büyütülmüş fotoğraf */
+.lightbox-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-size: cover;
+  background-position: center;
+  transition: all 0.3s ease;
+}
+
+/* Lightbox'taki alıntı */
+.lightbox-quote {
+  font-family: var(--font-title);
+  font-size: clamp(20px, 3vw, 32px);
+  letter-spacing: 1px;
+  color: var(--text);
+  text-align: center;
+  font-style: italic;
+}
+
+.lightbox-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--pink);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ── MOBİL UYUM ──────────────────────────── */
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 180px;
+  }
+
+  /* Mobilde wide kartlar tek sütun */
+  .gallery-item.wide {
+    grid-column: span 1;
+  }
+
+  .lightbox-content {
+    padding: 0 3rem;
+  }
+
+  .lightbox-prev { left: 0.5rem; }
+  .lightbox-next { right: 0.5rem; }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 200px;
+  }
+
+  .gallery-item.tall {
+    grid-row: span 1;
+  }
+}

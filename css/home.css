@@ -1,0 +1,268 @@
+/* ============================================
+   home.css — Sadece index.html'e özel stiller
+   ============================================ */
+
+/* ── HERO ────────────────────────────────── */
+/*
+   min-height: 100vh → ekranın tamamını kaplar
+   position: relative → içindeki absolute elemanlar
+   buna göre konumlanır
+*/
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+
+  /* Arka plan görseli — kendi fotoğrafını buraya ekleyebilirsin */
+  background-image:
+    linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.95) 100%),
+    url('https://i.imgur.com/placeholder.jpg');
+  background-size: cover;
+  background-position: center top;
+}
+
+/* Parçacık canvas'ı tam alanı kaplar */
+#particles {
+  position: absolute;
+  inset: 0;         /* top:0 right:0 bottom:0 left:0 kısaltması */
+  z-index: 0;
+}
+
+/* İçerik canvas'ın üstünde görünsün */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 1.5rem;
+  padding-top: var(--navbar-h);
+}
+
+/* "1996 — 2017" etiketi */
+.hero-tag {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 1.5rem;
+}
+
+/* Ana başlık */
+.hero-title {
+  font-family: var(--font-title);
+  font-size: clamp(100px, 20vw, 220px); /* Ekrana göre büyür/küçülür */
+  line-height: 0.85;
+  letter-spacing: 4px;
+  margin-bottom: 1.5rem;
+
+  /* Pembe gölge efekti */
+  text-shadow:
+    0 0 60px rgba(255, 45, 120, 0.4),
+    0 0 120px rgba(255, 45, 120, 0.1);
+}
+
+.hero-title span {
+  color: var(--pink);
+  display: block;
+}
+
+/* Typewriter yazısı */
+.hero-sub {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  min-height: 24px; /* Yazı yazılırken yükseklik zıplamasın */
+  text-transform: uppercase;
+}
+
+/* Yanıp sönen imleç */
+.cursor {
+  animation: blink 1s step-end infinite;
+  color: var(--pink);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Butonlar yan yana */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Aşağı ok */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.scroll-hint span {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Aşağı uzayan animasyonlu çizgi */
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--pink), transparent);
+  animation: scrollDrop 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollDrop {
+  0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+  50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+}
+
+/* ── SECTION LABEL (küçük üst etiket) ────── */
+.section-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 0.5rem;
+}
+
+/* ── FEATURED SONG ───────────────────────── */
+.featured {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: #0d0d0d;
+}
+
+.featured .section-title {
+  margin-bottom: 2.5rem;
+}
+
+/* İki sütun: bilgi | player */
+.featured-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.featured-album {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--purple);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.featured-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+/* Spotify iframe etrafına çerçeve */
+.featured-player {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+
+.featured-player:hover {
+  border-color: var(--pink);
+}
+
+/* ── LEGACY KARTLARI ─────────────────────── */
+.legacy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.legacy-card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.legacy-icon {
+  font-size: 32px;
+  margin-bottom: 0.5rem;
+}
+
+.legacy-card h3 {
+  font-family: var(--font-title);
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.legacy-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.legacy-link {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--pink);
+  margin-top: 0.5rem;
+}
+
+/* ── QUOTE BÖLÜMÜ ────────────────────────── */
+.quote-section {
+  padding: 6rem 0;
+  text-align: center;
+  background: #0d0d0d;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.quote-section blockquote p {
+  font-family: var(--font-title);
+  font-size: clamp(32px, 5vw, 64px);
+  letter-spacing: 2px;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.quote-section cite {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--pink);
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+/* ── MOBİL UYUM ──────────────────────────── */
+@media (max-width: 768px) {
+  .featured-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .legacy-grid {
+    grid-template-columns: 1fr;
+  }
+}

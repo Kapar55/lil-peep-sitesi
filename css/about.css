@@ -1,0 +1,273 @@
+/* ============================================
+   about.css — Sadece about.html'e özel stiller
+   ============================================ */
+
+/* ── SAYFA BAŞLIĞI ───────────────────────── */
+.page-hero {
+  padding: 8rem 0 4rem;
+  border-bottom: 1px solid var(--border);
+  background: #0d0d0d;
+}
+
+.page-hero-sub {
+  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 1rem;
+}
+
+/* ── BIO BÖLÜMÜ ──────────────────────────── */
+.bio-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.bio-text p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 1.25rem;
+}
+
+/* İçindeki alıntı */
+.bio-quote {
+  border-left: 2px solid var(--pink);
+  padding-left: 1.25rem;
+  color: var(--text) !important;
+  font-style: italic;
+  font-size: 15px !important;
+  margin-top: 2rem !important;
+}
+
+/* ── İSTATİSTİK KARTLARI ─────────────────── */
+.bio-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  position: sticky;
+  top: calc(var(--navbar-h) + 1rem);
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: border-color var(--transition);
+}
+
+.stat-card:hover { border-color: var(--pink); }
+
+.stat-num {
+  font-family: var(--font-title);
+  font-size: 36px;
+  letter-spacing: 2px;
+  color: var(--pink);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── TİMELİNE ────────────────────────────── */
+.timeline-section {
+  background: #0d0d0d;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline-section .section-title {
+  margin-bottom: 4rem;
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Ortadaki dikey çizgi */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 120px;           /* Tarih sütununun sağında */
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--border) 5%,
+    var(--border) 95%,
+    transparent
+  );
+}
+
+/* Her bir zaman satırı */
+.timeline-item {
+  display: grid;
+  grid-template-columns: 120px 24px 1fr; /* Tarih | Nokta | İçerik */
+  gap: 0 1.5rem;
+  margin-bottom: 3rem;
+  align-items: start;
+  position: relative;
+}
+
+/* Tarih etiketi */
+.timeline-date {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  padding-top: 3px;
+  text-align: right;
+}
+
+/* Çizgideki daire nokta */
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--border);
+  border: 2px solid var(--bg);
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+  transition: background var(--transition);
+  justify-self: center;
+}
+
+/* Önemli olaylar pembe nokta */
+.timeline-dot.pink {
+  background: var(--pink);
+  box-shadow: 0 0 10px var(--pink-glow);
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--pink);
+}
+
+/* İçerik kutusu */
+.timeline-content {
+  padding-bottom: 0.5rem;
+}
+
+.timeline-content h3 {
+  font-family: var(--font-title);
+  font-size: 22px;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.timeline-content p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ── ETKİLENDİĞİ SANATÇILAR ──────────────── */
+.influences-sub {
+  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 0.5rem;
+  margin-bottom: 3rem;
+}
+
+.influences-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.influence-card {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Tür etiketi (Post-Hardcore, Pop Punk vb.) */
+.influence-genre {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 0.25rem;
+}
+
+.influence-card h3 {
+  font-family: var(--font-title);
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+
+.influence-card p {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ── BÜYÜK ALINTI ─────────────────────────── */
+.legacy-quote {
+  padding: 7rem 0;
+  text-align: center;
+  background: #0d0d0d;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.legacy-quote-text {
+  font-family: var(--font-title);
+  font-size: clamp(28px, 4.5vw, 60px);
+  letter-spacing: 2px;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.legacy-quote-by {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--pink);
+  text-transform: uppercase;
+}
+
+/* ── MOBİL UYUM ──────────────────────────── */
+@media (max-width: 768px) {
+  .bio-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .bio-stats { position: static; }
+
+  /* Timeline mobilde daha dar */
+  .timeline::before { left: 80px; }
+
+  .timeline-item {
+    grid-template-columns: 80px 20px 1fr;
+    gap: 0 1rem;
+  }
+
+  .timeline-date { font-size: 10px; }
+
+  .influences-grid {
+    grid-template-columns: 1fr;
+  }
+}

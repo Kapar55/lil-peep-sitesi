@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Lil Peep</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">LIL<span>PEEP</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="music.html">Music</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== SAYFA BAŞLIĞI ========== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="section-label reveal">Visual World</p>
+      <h1 class="section-title reveal delay-1">Gallery</h1>
+      <p class="page-hero-sub reveal delay-2">
+        Photos, tattoos, and the aesthetic of a generation.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== FİLTRE BUTONLARI ========== -->
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-btns reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="portrait">Portrait</button>
+        <button class="filter-btn" data-filter="tattoos">Tattoos</button>
+        <button class="filter-btn" data-filter="live">Live</button>
+        <button class="filter-btn" data-filter="aesthetic">Aesthetic</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALERİ GRİDİ ========== -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="gallery-grid" id="galleryGrid">
+
+        <div class="gallery-item" data-category="portrait" data-quote="I've been losing my mind">
+          <div class="gallery-img">
+            <img src="https://lilpeep.com/cdn/shop/articles/IMG_7384_3436x.jpg?v=1723714080" alt="Lil Peep Portrait" loading="lazy">
+            <div class="img-label">Portrait · 2017</div>
+          </div>
+          <div class="gallery-overlay">
+            <p class="overlay-quote">"I've been losing my mind"</p>
+            <span class="overlay-song">Awful Things</span>
+          </div>
+        </div>
+
+        <div class="gallery-item tall" data-category="portrait" data-quote="Crybaby">
+          <div class="gallery-img">
+            <img src="https://i.scdn.co/image/ab67616d0000b273a0e68eb3efd5438847bd6689" alt="Lil Peep" loading="lazy">
+            <div class="img-label">Portrait · Hellboy Era</div>
+          </div>
+          <div class="gallery-overlay">
+            <p class="overlay-quote">"Cry baby"</p>
+            <span class="overlay-song">Crybaby</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="tattoos" data-quote="Face tats">
+          <div class="gallery-img">
+            <img src="https://i.scdn.co/image/ab67616d0000b273829588776d979c9f44d47cf3" alt="Face Tattoos" loading="lazy">
+            <div class="img-label">Tattoos · Face</div>
+          </div>
+          <div class="gallery-overlay">
+            <p class="overlay-quote">"I got my face tatted"</p>
+            <span class="overlay-song">Star Shopping</span>
+          </div>
+        </div>
+
+        <div class="gallery-item tall" data-category="tattoos" data-quote="Hand tattoos">
+          <div class="gallery-img">
+            <img src="https://t2.genius.com/unsafe/430x430/https%3A%2F%2Fimages.genius.com%2F0a2f427c693b622ed210b286d21953ee.939x939x1.jpg" alt="Hand Tattoos" loading="lazy">
+            <div class="img-label">Tattoos · Hands</div>
+          </div>
+          <div class="gallery-overlay">
+            <p class="overlay-quote">"Get the money"</p>
+            <span class="overlay-song">Benz Truck</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="live" data-quote="On stage">
+          <div class="gallery-img">
+            <img src="https://1265745076.rsc.cdn77.org/1024/jpg/146783-lil-peep-star-shopping-LP-65fabd56933c0.jpg" alt="Live Performance" loading="lazy">
+            <div class="img-label">Live · 2017</div>
+          </div>
+          <div class="gallery-overlay">
+            <p class="overlay-quote">"Look at the sky tonight"</p>
+            <span class="overlay-song">Star Shopping</span>
+          </div>
+        </div>
+
+        <div class="gallery-item wide" data-category="live" data-quote="Europe Tour">
+          <div class="gallery-img">
+            <img src="https://t2.genius.com/unsafe/430x430/https%3A%2F%2Fimages.genius.com%2F4824e06659760d84072d7199e0c05acf.500x500x1.jpg" alt="Europe Tour" loading="lazy">
+            <div class="img-label">Live · Europe Tour</div>
+          </div>
+          <div class="gallery-overlay">
+            <p class="overlay-quote">"Rockstar"</p>
+            <span class="overlay-song">Rockstar</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="aesthetic" data-quote="Hellboy Era">
+          <div class="gallery-img">
+            <img src="https://i5.walmartimages.com/seo/Lil-Peep-Everybody-s-Everything-DVD_8c613e16-b2ec-42e5-b314-03b833f853fa.1cdd1f05b012d7b839743f46f83ffdf1.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF" alt="Hellboy Aesthetic" loading="lazy">
+            <div class="img-label">Aesthetic · Hellboy</div>
+          </div>
+          <div class="gallery-overlay">
+            <p class="overlay-quote">"Everybody's everything"</p>
+            <span class="overlay-song">Everybody's Everything</span>
+          </div>
+        </div>
+
+        <div class="gallery-item tall" data-category="aesthetic" data-quote="COWYS Era">
+          <div class="gallery-img">
+            <img src="https://t2.genius.com/unsafe/430x430/https%3A%2F%2Fimages.genius.com%2F77bafc9b12bff8878b90477eff841f0c.220x220x1.png" alt="COWYS" loading="lazy">
+            <div class="img-label">Aesthetic · COWYS</div>
+          </div>
+          <div class="gallery-overlay">
+            <p class="overlay-quote">"Come over when you're sober"</p>
+            <span class="overlay-song">Save That Shit</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <button class="lightbox-prev" id="lightboxPrev">‹</button>
+    <button class="lightbox-next" id="lightboxNext">›</button>
+    <div class="lightbox-content">
+      <div class="lightbox-img" id="lightboxImg"></div>
+      <div class="lightbox-info">
+        <p class="lightbox-quote" id="lightboxQuote"></p>
+        <p class="lightbox-label" id="lightboxLabel"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Player -->
+  <div class="global-player" id="globalPlayer">
+    <div class="player-inner">
+      <div class="now-playing-info">
+        <img id="playerCover" src="https://i.ytimg.com/vi/m8QQR-wQA0I/maxresdefault.jpg" alt="cover">
+        <div class="track-info">
+          <p id="playerTitle" class="track-title">Star Shopping</p>
+          <p id="playerArtist">Lil Peep</p>
+        </div>
+      </div>
+      <div class="player-center">
+        <div class="player-controls">
+          <button id="prevBtn" class="player-btn">‹‹</button>
+          <button id="playPauseBtn" class="player-btn play-pause">▶</button>
+          <button id="nextBtn" class="player-btn">››</button>
+        </div>
+        <div class="progress-container">
+          <span id="currentTime" class="time">0:00</span>
+          <input type="range" id="progressBar" value="0" min="0" max="100" step="0.1">
+          <span id="duration" class="time">3:20</span>
+        </div>
+      </div>
+      <div class="player-right">
+        <button id="closePlayer" class="player-btn">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">LIL<span>PEEP</span></div>
+        <div class="footer-social">
+          <a href="https://open.spotify.com/artist/6GH1gl1Rdm3i7wApXNlkXn" target="_blank">♪</a>
+          <a href="https://www.youtube.com/@lilpeep" target="_blank">▶</a>
+          <a href="https://www.instagram.com/lilpeep/" target="_blank">◉</a>
+        </div>
+        <p class="footer-copy">Fan site · Not official · Made with 🖤</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+  <div id="youtube-player-hidden" style="display: none;"></div>
+
+</body>
+</html>
